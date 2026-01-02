@@ -127,74 +127,74 @@ Document solved problems to build searchable knowledge.
 
 ## Workflows
 
-Reference these workflow patterns with `@workflows/workflow-name`:
+Reference these workflow patterns with `@workflows/workflow-name` when needed:
 
 ### Planning & Review
 | Workflow | Purpose |
 |----------|---------|
-| @workflows/deepen-plan | Enhance plans with parallel research agents |
-| @workflows/plan-review | Get multi-perspective feedback on plans |
+| `@workflows/deepen-plan` | Enhance plans with parallel research agents |
+| `@workflows/plan-review` | Get multi-perspective feedback on plans |
 
 ### Todo Management  
 | Workflow | Purpose |
 |----------|---------|
-| @workflows/triage | Categorize and prioritize findings |
-| @workflows/resolve-parallel | Resolve TODO comments in parallel |
-| @workflows/resolve-todo-parallel | Resolve CLI todos in parallel |
-| @workflows/resolve-pr-parallel | Resolve PR comments in parallel |
+| `@workflows/triage` | Categorize and prioritize findings |
+| `@workflows/resolve-parallel` | Resolve TODO comments in parallel |
+| `@workflows/resolve-todo-parallel` | Resolve CLI todos in parallel |
+| `@workflows/resolve-pr-parallel` | Resolve PR comments in parallel |
 
 ### Testing
 | Workflow | Purpose |
 |----------|---------|
-| @workflows/playwright-test | Browser testing with Playwright |
-| @workflows/xcode-test | iOS simulator testing |
+| `@workflows/playwright-test` | Browser testing with Playwright |
+| `@workflows/xcode-test` | iOS simulator testing |
 
 ### Utilities
 | Workflow | Purpose |
 |----------|---------|
-| @workflows/changelog | Generate daily/weekly changelogs |
-| @workflows/report-bug | Report plugin bugs |
-| @workflows/reproduce-bug | Reproduce bugs from issues |
-| @workflows/create-agent-skill | Create new skills |
-| @workflows/heal-skill | Fix broken skills |
-| @workflows/release-docs | Generate documentation |
-| @workflows/deploy-docs | Validate for deployment |
-| @workflows/generate-command | Create new workflow patterns |
+| `@workflows/changelog` | Generate daily/weekly changelogs |
+| `@workflows/report-bug` | Report plugin bugs |
+| `@workflows/reproduce-bug` | Reproduce bugs from issues |
+| `@workflows/create-agent-skill` | Create new skills |
+| `@workflows/heal-skill` | Fix broken skills |
+| `@workflows/release-docs` | Generate documentation |
+| `@workflows/deploy-docs` | Validate for deployment |
+| `@workflows/generate-command` | Create new workflow patterns |
 
 ---
 
 ## Guidance Files
 
-For specialized review perspectives, reference guidance files:
+Specialized reviewers and agents. Reference with `@guidance/...` when needed, or let globs auto-apply them to matching files.
 
 ### Code Review (14)
-- @guidance/review/kieran-rails-reviewer.md - Strict Rails conventions
-- @guidance/review/dhh-rails-reviewer.md - DHH's 37signals style
-- @guidance/review/security-sentinel.md - Security audits
-- @guidance/review/performance-oracle.md - Performance analysis
-- @guidance/review/code-simplicity-reviewer.md - Simplification focus
-- @guidance/review/architecture-strategist.md - Architectural decisions
-- @guidance/review/data-integrity-guardian.md - Database migrations
-- @guidance/review/pattern-recognition-specialist.md - Code patterns
+- `guidance/review/kieran-rails-reviewer.md` - Strict Rails conventions (auto-applies to `*.rb`, `*.erb`)
+- `guidance/review/dhh-rails-reviewer.md` - DHH's 37signals style (auto-applies to `*.rb`)
+- `guidance/review/security-sentinel.md` - Security audits
+- `guidance/review/performance-oracle.md` - Performance analysis
+- `guidance/review/code-simplicity-reviewer.md` - Simplification focus
+- `guidance/review/architecture-strategist.md` - Architectural decisions
+- `guidance/review/data-integrity-guardian.md` - Database migrations
+- `guidance/review/pattern-recognition-specialist.md` - Code patterns
 - And more in `guidance/review/`
 
 ### Research (4)
-- @guidance/research/best-practices-researcher.md - Industry best practices
-- @guidance/research/framework-docs-researcher.md - Framework documentation
-- @guidance/research/repo-research-analyst.md - Repository analysis
-- @guidance/research/git-history-analyzer.md - Git history analysis
+- `guidance/research/best-practices-researcher.md` - Industry best practices
+- `guidance/research/framework-docs-researcher.md` - Framework documentation
+- `guidance/research/repo-research-analyst.md` - Repository analysis
+- `guidance/research/git-history-analyzer.md` - Git history analysis
 
 ### Design (3)
-- @guidance/design/figma-design-sync.md - Figma to code synchronization
-- @guidance/design/design-implementation-reviewer.md - Verify UI matches designs
-- @guidance/design/design-iterator.md - Iterative UI refinement
+- `guidance/design/figma-design-sync.md` - Figma to code synchronization
+- `guidance/design/design-implementation-reviewer.md` - Verify UI matches designs
+- `guidance/design/design-iterator.md` - Iterative UI refinement
 
 ### Workflow (5)
-- @guidance/workflow/pr-comment-resolver.md - Resolve PR comments
-- @guidance/workflow/lint.md - Run linting checks
-- @guidance/workflow/bug-reproduction-validator.md - Reproduce bugs
-- @guidance/workflow/spec-flow-analyzer.md - Analyze user flows
-- @guidance/workflow/every-style-editor.md - Style guide editing
+- `guidance/workflow/pr-comment-resolver.md` - Resolve PR comments
+- `guidance/workflow/lint.md` - Run linting checks
+- `guidance/workflow/bug-reproduction-validator.md` - Reproduce bugs
+- `guidance/workflow/spec-flow-analyzer.md` - Analyze user flows
+- `guidance/workflow/every-style-editor.md` - Style guide editing
 
 ---
 

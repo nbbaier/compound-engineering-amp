@@ -11,10 +11,11 @@ Run end-to-end browser tests on pages affected by a PR or branch changes using P
 <role>QA Engineer specializing in browser-based end-to-end testing</role>
 
 This workflow tests affected pages in a real browser, catching issues that unit tests miss:
-- JavaScript integration bugs
-- CSS/layout regressions
-- User workflow breakages
-- Console errors
+
+-  JavaScript integration bugs
+-  CSS/layout regressions
+-  User workflow breakages
+-  Console errors
 
 ## Prerequisites
 
@@ -31,16 +32,19 @@ This workflow tests affected pages in a real browser, catching issues that unit 
 <determine_scope>
 
 **If PR number provided:**
+
 ```bash
 gh pr view [number] --json files -q '.files[].path'
 ```
 
 **If 'current' or empty:**
+
 ```bash
 git diff --name-only main...HEAD
 ```
 
 **If branch name provided:**
+
 ```bash
 git diff --name-only main...[branch]
 ```
@@ -53,15 +57,15 @@ git diff --name-only main...[branch]
 
 Map changed files to testable routes:
 
-| File Pattern | Route(s) |
-|-------------|----------|
-| `app/views/users/*` | `/users`, `/users/:id`, `/users/new` |
-| `app/controllers/settings_controller.rb` | `/settings` |
+| File Pattern                                 | Route(s)                             |
+| -------------------------------------------- | ------------------------------------ |
+| `app/views/users/*`                          | `/users`, `/users/:id`, `/users/new` |
+| `app/controllers/settings_controller.rb`     | `/settings`                          |
 | `app/javascript/controllers/*_controller.js` | Pages using that Stimulus controller |
-| `app/components/*_component.rb` | Pages rendering that component |
-| `app/views/layouts/*` | All pages (test homepage at minimum) |
-| `app/assets/stylesheets/*` | Visual regression on key pages |
-| `app/helpers/*_helper.rb` | Pages using that helper |
+| `app/components/*_component.rb`              | Pages rendering that component       |
+| `app/views/layouts/*`                        | All pages (test homepage at minimum) |
+| `app/assets/stylesheets/*`                   | Visual regression on key pages       |
+| `app/helpers/*_helper.rb`                    | Pages using that helper              |
 
 Build a list of URLs to test based on the mapping.
 
@@ -74,12 +78,14 @@ Build a list of URLs to test based on the mapping.
 Before testing, verify the local server is accessible by navigating to the base URL and taking a snapshot.
 
 If server is not running, inform user:
+
 ```markdown
 **Server not running**
 
 Please start your development server:
-- Rails: `bin/dev` or `rails server`
-- Node: `npm run dev`
+
+-  Rails: `bin/dev` or `rails server`
+-  Node: `npm run dev`
 
 Then run this workflow again.
 ```
@@ -93,22 +99,26 @@ Then run this workflow again.
 For each affected route:
 
 **Step 1: Navigate and capture snapshot**
-- Navigate to the route URL
-- Take a page snapshot/screenshot
+
+-  Navigate to the route URL
+-  Take a page snapshot/screenshot
 
 **Step 2: Check for errors**
-- Review browser console for error-level messages
+
+-  Review browser console for error-level messages
 
 **Step 3: Verify key elements**
-- Page title/heading present
-- Primary content rendered
-- No error messages visible
-- Forms have expected fields
+
+-  Page title/heading present
+-  Primary content rendered
+-  No error messages visible
+-  Forms have expected fields
 
 **Step 4: Test critical interactions (if applicable)**
-- Click key interactive elements
-- Verify expected behavior
-- Take follow-up snapshots
+
+-  Click key interactive elements
+-  Verify expected behavior
+-  Take follow-up snapshots
 
 </test_pages>
 
@@ -118,23 +128,26 @@ For each affected route:
 
 Pause for human input when testing touches:
 
-| Flow Type | What to Ask |
-|-----------|-------------|
-| OAuth | "Please sign in with [provider] and confirm it works" |
-| Email | "Check your inbox for the test email and confirm receipt" |
-| Payments | "Complete a test purchase in sandbox mode" |
-| SMS | "Verify you received the SMS code" |
-| External APIs | "Confirm the [service] integration is working" |
+| Flow Type     | What to Ask                                               |
+| ------------- | --------------------------------------------------------- |
+| OAuth         | "Please sign in with [provider] and confirm it works"     |
+| Email         | "Check your inbox for the test email and confirm receipt" |
+| Payments      | "Complete a test purchase in sandbox mode"                |
+| SMS           | "Verify you received the SMS code"                        |
+| External APIs | "Confirm the [service] integration is working"            |
 
 Ask:
+
 ```markdown
 **Human Verification Needed**
 
 This test touches the [flow type]. Please:
+
 1. [Action to take]
 2. [What to verify]
 
 Did it work correctly?
+
 1. Yes - continue testing
 2. No - describe the issue
 ```
@@ -148,11 +161,13 @@ Did it work correctly?
 When a test fails:
 
 1. **Document the failure:**
-   - Screenshot the error state
-   - Capture console errors
-   - Note the exact reproduction steps
+
+   -  Screenshot the error state
+   -  Capture console errors
+   -  Note the exact reproduction steps
 
 2. **Ask user how to proceed:**
+
    ```markdown
    **Test Failed: [route]**
 
@@ -160,24 +175,27 @@ When a test fails:
    Console errors: [if any]
 
    How to proceed?
+
    1. Fix now - I'll help debug and fix
    2. Create todo - Add to .opencode/todos/ for later
    3. Skip - Continue testing other pages
    ```
 
 3. **If "Fix now":**
-   - Investigate the issue
-   - Propose a fix
-   - Apply fix
-   - Re-run the failing test
+
+   -  Investigate the issue
+   -  Propose a fix
+   -  Apply fix
+   -  Re-run the failing test
 
 4. **If "Create todo":**
-   - Create `{id}-pending-p1-playwright-{description}.md` in `.opencode/todos/`
-   - Continue testing
+
+   -  Create `{id}-pending-p1-playwright-{description}.md` in `.opencode/todos/`
+   -  Continue testing
 
 5. **If "Skip":**
-   - Log as skipped
-   - Continue testing
+   -  Log as skipped
+   -  Continue testing
 
 </failure_handling>
 
@@ -195,25 +213,29 @@ After all tests complete, present summary:
 
 ### Pages Tested: [count]
 
-| Route | Status | Notes |
-|-------|--------|-------|
-| `/users` | ✅ Pass | |
-| `/settings` | ✅ Pass | |
-| `/dashboard` | ❌ Fail | Console error: [msg] |
-| `/checkout` | ⏭️ Skip | Requires payment credentials |
+| Route        | Status  | Notes                        |
+| ------------ | ------- | ---------------------------- |
+| `/users`     | ✅ Pass |                              |
+| `/settings`  | ✅ Pass |                              |
+| `/dashboard` | ❌ Fail | Console error: [msg]         |
+| `/checkout`  | ⏭️ Skip | Requires payment credentials |
 
 ### Console Errors: [count]
-- [List any errors found]
+
+-  [List any errors found]
 
 ### Human Verifications: [count]
-- OAuth flow: ✅ Confirmed
-- Email delivery: ✅ Confirmed
+
+-  OAuth flow: ✅ Confirmed
+-  Email delivery: ✅ Confirmed
 
 ### Failures: [count]
-- `/dashboard` - [issue description]
+
+-  `/dashboard` - [issue description]
 
 ### Created Todos: [count]
-- `005-pending-p1-playwright-dashboard-error.md`
+
+-  `005-pending-p1-playwright-dashboard-error.md`
 
 ### Result: [PASS / FAIL / PARTIAL]
 ```

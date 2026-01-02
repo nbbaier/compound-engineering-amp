@@ -13,6 +13,7 @@ This workflow takes an existing plan and enhances each section with parallel res
 Provide the plan path when invoking this workflow. Example: `@workflows/deepen-plan plans/my-feature.md`
 
 **If no plan path is provided:**
+
 1. Check for recent plans: `ls -la plans/`
 2. Ask: "Which plan would you like to deepen? Please provide the path (e.g., `plans/my-feature.md`)."
 
@@ -25,17 +26,19 @@ Do not proceed until a valid plan file path is provided.
 ### 1. Parse and Analyze Plan Structure
 
 Read the plan file and extract:
-- Overview/Problem Statement
-- Proposed Solution sections
-- Technical Approach/Architecture
-- Implementation phases/steps
-- Code examples and file references
-- Acceptance criteria
-- Any UI/UX components mentioned
-- Technologies/frameworks mentioned (Rails, React, Python, TypeScript, etc.)
-- Domain areas (data models, APIs, UI, security, performance, etc.)
+
+-  Overview/Problem Statement
+-  Proposed Solution sections
+-  Technical Approach/Architecture
+-  Implementation phases/steps
+-  Code examples and file references
+-  Acceptance criteria
+-  Any UI/UX components mentioned
+-  Technologies/frameworks mentioned (Rails, React, Python, TypeScript, etc.)
+-  Domain areas (data models, APIs, UI, security, performance, etc.)
 
 **Create a section manifest:**
+
 ```
 Section 1: [Title] - [Brief description of what to research]
 Section 2: [Title] - [Brief description of what to research]
@@ -61,9 +64,10 @@ ls ~/.opencode/skills/
 **Step 3: Match skills to plan content**
 
 For each skill discovered:
-- Read its SKILL.md description
-- Check if any plan sections match the skill's domain
-- If there's a match, spawn a sub-agent to apply that skill's knowledge
+
+-  Read its SKILL.md description
+-  Check if any plan sections match the skill's domain
+-  If there's a match, spawn a sub-agent to apply that skill's knowledge
 
 **Step 4: Spawn a sub-agent for EVERY matched skill**
 
@@ -123,9 +127,10 @@ root_cause: "Missing includes on association"
 **Step 3: Filter - only spawn sub-agents for LIKELY relevant learnings**
 
 Compare each learning's frontmatter against the plan:
-- `tags:` - Do any tags match technologies/patterns in the plan?
-- `category:` - Is this category relevant?
-- `module:` - Does the plan touch this module?
+
+-  `tags:` - Do any tags match technologies/patterns in the plan?
+-  `category:` - Is this category relevant?
+-  `module:` - Does the plan touch this module?
 
 **SKIP learnings that are clearly not applicable.** SPAWN sub-agents for learnings that MIGHT apply.
 
@@ -141,16 +146,18 @@ For each learning that passes the filter, spawn a sub-agent with this prompt:
 > Check if this learning applies to this plan:
 >
 > ---
-> [full plan content]
-> ---
+>
+> ## [full plan content]
 >
 > If relevant:
-> - Explain specifically how it applies
-> - Quote the key insight or solution
-> - Suggest where/how to incorporate it
+>
+> -  Explain specifically how it applies
+> -  Quote the key insight or solution
+> -  Suggest where/how to incorporate it
 >
 > If NOT relevant after deeper analysis:
-> - Say 'Not applicable: [reason]'"
+>
+> -  Say 'Not applicable: [reason]'"
 
 ### 4. Launch Parallel Research Sub-Agents
 
@@ -158,12 +165,12 @@ For each major plan section, spawn a research sub-agent with this prompt:
 
 > "Research best practices for: [Section title and technologies]
 >
-> Context from the plan:
-> ---
-> [Relevant section content]
-> ---
+> ## Context from the plan:
+>
+> ## [Relevant section content]
 >
 > Find:
+>
 > 1. Current best practices (2024-2025)
 > 2. Common pitfalls and how to avoid them
 > 3. Performance optimizations
@@ -195,16 +202,17 @@ For EVERY agent discovered, spawn a sub-agent with this prompt:
 
 > "Review this plan using your expertise. Apply all your checks and patterns.
 >
-> Plan content:
-> ---
+> ## Plan content:
+>
 > [full plan content]
 > ---"
 
 **CRITICAL RULES:**
-- Do NOT filter agents by "relevance" - run them ALL
-- Launch ALL agents in a SINGLE parallel batch
-- 20, 30, 40 parallel agents is fine - use everything
-- Each agent may catch something others miss
+
+-  Do NOT filter agents by "relevance" - run them ALL
+-  Launch ALL agents in a SINGLE parallel batch
+-  20, 30, 40 parallel agents is fine - use everything
+-  Each agent may catch something others miss
 
 ### 6. Wait for ALL Agents and Synthesize Everything
 
@@ -219,20 +227,22 @@ Wait for ALL parallel agents to complete, then synthesize all findings.
 5. **Web searches** - Current best practices and articles
 
 **For each agent's findings, extract:**
-- Concrete recommendations (actionable items)
-- Code patterns and examples (copy-paste ready)
-- Anti-patterns to avoid (warnings)
-- Performance considerations
-- Security considerations
-- Edge cases discovered
-- Documentation links
-- Relevant learnings (past solutions that apply)
+
+-  Concrete recommendations (actionable items)
+-  Code patterns and examples (copy-paste ready)
+-  Anti-patterns to avoid (warnings)
+-  Performance considerations
+-  Security considerations
+-  Edge cases discovered
+-  Documentation links
+-  Relevant learnings (past solutions that apply)
 
 **Deduplicate and prioritize:**
-- Merge similar recommendations from multiple agents
-- Prioritize by impact (high-value improvements first)
-- Flag conflicting advice for human review
-- Group by plan section
+
+-  Merge similar recommendations from multiple agents
+-  Prioritize by impact (high-value improvements first)
+-  Flag conflicting advice for human review
+-  Group by plan section
 
 ### 7. Enhance Plan Sections
 
@@ -240,7 +250,7 @@ Merge research findings back into the plan, adding depth without changing the or
 
 **Enhancement format for each section:**
 
-```markdown
+````markdown
 ## [Original Section Title]
 
 [Original content preserved]
@@ -248,26 +258,33 @@ Merge research findings back into the plan, adding depth without changing the or
 ### Research Insights
 
 **Best Practices:**
-- [Concrete recommendation 1]
-- [Concrete recommendation 2]
+
+-  [Concrete recommendation 1]
+-  [Concrete recommendation 2]
 
 **Performance Considerations:**
-- [Optimization opportunity]
-- [Benchmark or metric to target]
+
+-  [Optimization opportunity]
+-  [Benchmark or metric to target]
 
 **Implementation Details:**
+
 ```[language]
 // Concrete code example from research
 ```
+````
 
 **Edge Cases:**
-- [Edge case 1 and how to handle]
-- [Edge case 2 and how to handle]
+
+-  [Edge case 1 and how to handle]
+-  [Edge case 2 and how to handle]
 
 **References:**
-- [Documentation URL 1]
-- [Documentation URL 2]
-```
+
+-  [Documentation URL 1]
+-  [Documentation URL 2]
+
+````
 
 ### 8. Add Enhancement Summary
 
@@ -288,26 +305,28 @@ At the top of the plan, add a summary section:
 ### New Considerations Discovered
 - [Important finding 1]
 - [Important finding 2]
-```
+````
 
 ### 9. Update Plan File
 
 Write the enhanced plan:
-- Preserve original filename
-- Add `-deepened` suffix if user prefers a new file
-- Update any timestamps or metadata
+
+-  Preserve original filename
+-  Add `-deepened` suffix if user prefers a new file
+-  Update any timestamps or metadata
 
 ---
 
 ## Quality Checks
 
 Before finalizing:
-- [ ] All original content preserved
-- [ ] Research insights clearly marked and attributed
-- [ ] Code examples are syntactically correct
-- [ ] Links are valid and relevant
-- [ ] No contradictions between sections
-- [ ] Enhancement summary accurately reflects changes
+
+-  [ ] All original content preserved
+-  [ ] Research insights clearly marked and attributed
+-  [ ] Code examples are syntactically correct
+-  [ ] Links are valid and relevant
+-  [ ] No contradictions between sections
+-  [ ] Enhancement summary accurately reflects changes
 
 ---
 
@@ -328,6 +347,7 @@ After writing the enhanced plan, present these options:
 ## Example Enhancement
 
 **Before (from @workflows/plan):**
+
 ```markdown
 ## Technical Approach
 
@@ -335,7 +355,8 @@ Use React Query for data fetching with optimistic updates.
 ```
 
 **After (from @workflows/deepen-plan):**
-```markdown
+
+````markdown
 ## Technical Approach
 
 Use React Query for data fetching with optimistic updates.
@@ -343,38 +364,46 @@ Use React Query for data fetching with optimistic updates.
 ### Research Insights
 
 **Best Practices:**
-- Configure `staleTime` and `cacheTime` based on data freshness requirements
-- Use `queryKey` factories for consistent cache invalidation
-- Implement error boundaries around query-dependent components
+
+-  Configure `staleTime` and `cacheTime` based on data freshness requirements
+-  Use `queryKey` factories for consistent cache invalidation
+-  Implement error boundaries around query-dependent components
 
 **Performance Considerations:**
-- Enable `refetchOnWindowFocus: false` for stable data to reduce unnecessary requests
-- Use `select` option to transform and memoize data at query level
-- Consider `placeholderData` for instant perceived loading
+
+-  Enable `refetchOnWindowFocus: false` for stable data to reduce unnecessary requests
+-  Use `select` option to transform and memoize data at query level
+-  Consider `placeholderData` for instant perceived loading
 
 **Implementation Details:**
+
 ```typescript
 const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 5 * 60 * 1000, // 5 minutes
-      retry: 2,
-      refetchOnWindowFocus: false,
-    },
-  },
+   defaultOptions: {
+      queries: {
+         staleTime: 5 * 60 * 1000, // 5 minutes
+         retry: 2,
+         refetchOnWindowFocus: false,
+      },
+   },
 });
 ```
+````
 
 **Edge Cases:**
-- Handle race conditions with `cancelQueries` on component unmount
-- Implement retry logic for transient network failures
-- Consider offline support with `persistQueryClient`
+
+-  Handle race conditions with `cancelQueries` on component unmount
+-  Implement retry logic for transient network failures
+-  Consider offline support with `persistQueryClient`
 
 **References:**
-- https://tanstack.com/query/latest/docs/react/guides/optimistic-updates
-- https://tkdodo.eu/blog/practical-react-query
+
+-  https://tanstack.com/query/latest/docs/react/guides/optimistic-updates
+-  https://tkdodo.eu/blog/practical-react-query
+
 ```
 
 ---
 
 **NEVER CODE! Just research and enhance the plan.**
+```
